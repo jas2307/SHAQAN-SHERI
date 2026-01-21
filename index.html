@@ -1,0 +1,1093 @@
+<!DOCTYPE html>
+<html lang="kk">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Шақан-Шері: Кинематографиялық жоба</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;700&family=Merriweather:ital,wght@0,300;0,400;0,700;1,300&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --sher-gold: #d4a017;
+            --sher-dark: #050505;
+            --sher-blood: #8a1c1c;
+            /* Enhanced Film Grain */
+            --film-grain: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noiseFilter'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.8' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noiseFilter)' opacity='0.15'/%3E%3C/svg%3E");
+        }
+
+        body {
+            background-color: var(--sher-dark);
+            color: #e5e7eb;
+            font-family: 'Merriweather', serif;
+            overflow-x: hidden;
+            border-left: 20px solid #000;
+            border-right: 20px solid #000;
+        }
+
+        h1, h2, h3, .cinematic-font {
+            font-family: 'Cinzel', serif;
+        }
+
+        /* --- FILM EFFECTS --- */
+
+        .film-overlay {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            pointer-events: none;
+            z-index: 90;
+            background-image: var(--film-grain);
+            animation: grain 6s steps(10) infinite;
+            opacity: 0.5;
+            mix-blend-mode: overlay;
+        }
+
+        @keyframes grain {
+            0%, 100% { transform: translate(0, 0); }
+            10% { transform: translate(-5%, -5%); }
+            20% { transform: translate(-10%, 5%); }
+            30% { transform: translate(5%, -10%); }
+            40% { transform: translate(-5%, 15%); }
+            50% { transform: translate(-10%, 5%); }
+            60% { transform: translate(15%, 0); }
+            70% { transform: translate(0, 10%); }
+            80% { transform: translate(-15%, 0); }
+            90% { transform: translate(10%, 5%); }
+        }
+
+        .film-scratches {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            pointer-events: none;
+            z-index: 95;
+            background: url('data:image/svg+xml;utf8,%3Csvg xmlns="http://www.w3.org/2000/svg" width="100" height="100" viewBox="0 0 100 100"%3E%3Cpath d="M50 0 V100" stroke="white" stroke-width="1" stroke-opacity="0.3"/%3E%3C/svg%3E');
+            opacity: 0;
+            animation: scratchLoop 3s infinite;
+        }
+
+        @keyframes scratchLoop {
+            0% { transform: translateX(0); opacity: 0; }
+            10% { opacity: 0.4; }
+            15% { transform: translateX(30%); opacity: 0; }
+            40% { transform: translateX(70%); opacity: 0; }
+            45% { opacity: 0.3; }
+            50% { transform: translateX(20%); opacity: 0; }
+            100% { opacity: 0; }
+        }
+
+        .vignette {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            box-shadow: 0 0 200px rgba(0,0,0,0.95) inset;
+            pointer-events: none;
+            z-index: 80;
+        }
+
+        .film-strip-top, .film-strip-bottom {
+            position: fixed;
+            left: 0;
+            width: 100%;
+            height: 24px;
+            background-image: linear-gradient(to right, 
+                transparent 5px, 
+                #111 5px, 
+                #111 8px, 
+                transparent 8px
+            ), linear-gradient(to right, 
+                transparent 5px, 
+                #ddd 5px, 
+                #ddd 18px, 
+                transparent 18px
+            );
+            background-size: 24px 100%;
+            background-color: #000;
+            z-index: 100;
+            opacity: 0.9;
+        }
+        .film-strip-top { top: 0; border-bottom: 2px solid #222; }
+        .film-strip-bottom { bottom: 0; border-top: 2px solid #222; }
+
+        /* --- TIGER PAW PRINTS DECORATION --- */
+        .paw-print {
+            position: fixed;
+            opacity: 0.04; 
+            pointer-events: none;
+            z-index: 5;
+            filter: sepia(100%) hue-rotate(320deg) saturate(20%); 
+            width: 60px;
+            height: 60px;
+            mix-blend-mode: soft-light;
+        }
+        .paw-print-1 { top: 15%; left: 5%; transform: rotate(15deg); }
+        .paw-print-2 { bottom: 20%; right: 8%; transform: rotate(-10deg); }
+        .paw-print-3 { top: 40%; right: 15%; transform: rotate(25deg) scale(0.8); }
+        .paw-print-4 { bottom: 10%; left: 10%; transform: rotate(-5deg) scale(0.9); }
+
+        /* --- INTRO SCENE --- */
+        #intro-scene {
+            position: fixed;
+            inset: 0;
+            background-color: #000;
+            background-image: radial-gradient(circle at center, #1a1a1a 0%, #000 100%);
+            z-index: 200;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            transition: opacity 2s ease-in-out;
+            padding: 40px;
+            gap: 40px;
+        }
+
+        .intro-content-container {
+            display: flex;
+            flex-direction: column-reverse; /* Mobile default */
+            align-items: center;
+            justify-content: center;
+            max-width: 1200px;
+            width: 100%;
+            z-index: 10;
+        }
+
+        @media (min-width: 768px) {
+            .intro-content-container {
+                flex-direction: row;
+                justify-content: space-between;
+                align-items: center;
+            }
+        }
+
+        .intro-text-wrapper {
+            text-align: center;
+            padding: 20px;
+            flex: 1;
+        }
+        
+        @media (min-width: 768px) {
+            .intro-text-wrapper {
+                text-align: left;
+                padding-right: 40px;
+                border-left: 4px solid var(--sher-gold);
+            }
+        }
+
+        .intro-image-wrapper {
+            flex: 1;
+            display: flex;
+            justify-content: center;
+            margin-bottom: 20px;
+        }
+
+        @media (min-width: 768px) {
+            .intro-image-wrapper {
+                justify-content: flex-end;
+                margin-bottom: 0;
+            }
+        }
+
+        .author-image {
+            max-width: 400px;
+            width: 100%;
+            border: 8px solid #1a1a1a;
+            box-shadow: 0 0 30px rgba(212, 160, 23, 0.3);
+            filter: sepia(20%) contrast(1.1);
+            transform: rotate(2deg);
+            transition: transform 0.5s ease;
+        }
+        
+        .author-image:hover {
+            transform: rotate(0deg) scale(1.02);
+            filter: sepia(0%);
+        }
+
+        /* Start Button */
+        .play-btn {
+            background: rgba(0,0,0,0.8);
+            border: 3px solid var(--sher-gold);
+            color: var(--sher-gold);
+            padding: 20px 50px;
+            font-size: 1.5rem;
+            text-transform: uppercase;
+            letter-spacing: 0.2em;
+            cursor: pointer;
+            position: relative;
+            overflow: hidden;
+            transition: all 0.3s;
+            font-family: 'Cinzel', serif;
+            font-weight: bold;
+            box-shadow: 0 0 20px rgba(0,0,0,0.8);
+            margin-top: 30px;
+        }
+        .play-btn:hover {
+            background: var(--sher-gold);
+            color: black;
+            box-shadow: 0 0 50px var(--sher-gold);
+        }
+
+        /* --- TICKER / MARQUEE --- */
+        .ticker-wrap {
+            position: fixed;
+            bottom: 30px; /* Above the footer */
+            left: 0;
+            width: 100%;
+            height: 40px;
+            background-color: rgba(0, 0, 0, 0.9);
+            border-top: 1px solid var(--sher-gold);
+            border-bottom: 1px solid var(--sher-gold);
+            z-index: 150; /* Above regular content, below intro */
+            overflow: hidden;
+            display: flex;
+            align-items: center;
+            pointer-events: none;
+        }
+
+        .ticker {
+            display: inline-block;
+            white-space: nowrap;
+            padding-right: 100%;
+            animation: ticker 40s linear infinite;
+        }
+
+        .ticker-item {
+            display: inline-block;
+            padding: 0 2rem;
+            font-family: 'Cinzel', serif;
+            color: #d4a017;
+            font-size: 0.9rem;
+            letter-spacing: 0.1em;
+            text-transform: uppercase;
+        }
+
+        @keyframes ticker {
+            0% { transform: translate3d(0, 0, 0); }
+            100% { transform: translate3d(-100%, 0, 0); }
+        }
+
+
+        /* --- MAIN APP --- */
+        #app-content {
+            opacity: 0;
+            pointer-events: none; 
+            transition: opacity 3s ease-in;
+        }
+        #app-content.visible {
+            opacity: 1;
+            pointer-events: auto;
+        }
+
+        .tab-content {
+            display: none;
+            opacity: 0;
+            transition: opacity 0.8s ease-in-out;
+        }
+        .tab-content.active {
+            display: block;
+            opacity: 1;
+            animation: fadeIn 1.2s ease-out;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(30px); filter: blur(5px); }
+            to { opacity: 1; transform: translateY(0); filter: blur(0); }
+        }
+
+        /* Custom UI Elements */
+        .sher-btn {
+            background: linear-gradient(to bottom, #2a2a2a, #1a1a1a);
+            border: 1px solid #444;
+            color: #888;
+            transition: all 0.4s ease;
+            text-shadow: 0 0 2px rgba(0,0,0,0.8);
+            text-transform: uppercase;
+            letter-spacing: 0.05em;
+        }
+        .sher-btn:hover {
+            border-color: var(--sher-gold);
+            color: var(--sher-gold);
+        }
+        .sher-btn.active-tab {
+            background: linear-gradient(to bottom, #3a2e15, #1f180a);
+            border-color: var(--sher-gold);
+            color: var(--sher-gold);
+            box-shadow: 0 0 25px rgba(212, 160, 23, 0.4);
+        }
+
+        /* Quiz Styles */
+        .question-card {
+            background: rgba(15, 15, 15, 0.85);
+            border-left: 2px solid var(--sher-gold);
+            margin-bottom: 2rem;
+            padding: 2rem;
+            border-radius: 0 4px 4px 0;
+            transition: all 0.3s;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.5);
+            position: relative;
+        }
+        .question-card:hover {
+            background: rgba(25, 25, 25, 0.95);
+        }
+        
+        .card-correct {
+            border-left: 6px solid #22c55e !important;
+            background: linear-gradient(to right, rgba(34, 197, 94, 0.1), rgba(0,0,0,0.8));
+            box-shadow: 0 0 15px rgba(34, 197, 94, 0.2);
+        }
+        .card-wrong {
+            border-left: 6px solid #ef4444 !important;
+            background: linear-gradient(to right, rgba(239, 68, 68, 0.1), rgba(0,0,0,0.8));
+            box-shadow: 0 0 15px rgba(239, 68, 68, 0.2);
+            animation: shake 0.5s;
+        }
+
+        @keyframes shake {
+            0%, 100% { transform: translateX(0); }
+            25% { transform: translateX(-5px); }
+            75% { transform: translateX(5px); }
+        }
+
+        .option-label {
+            display: flex;
+            align-items: center;
+            cursor: pointer;
+            padding: 12px;
+            border: 1px solid #333;
+            margin-top: 10px;
+            border-radius: 2px;
+            transition: all 0.3s;
+            background: rgba(0,0,0,0.6);
+        }
+        .option-label:hover {
+            background: rgba(212, 160, 23, 0.15);
+            border-color: #777;
+        }
+        input:checked + span {
+            color: var(--sher-gold);
+            text-shadow: 0 0 8px rgba(212, 160, 23, 0.6);
+            font-weight: bold;
+        }
+
+        /* Voting Bars */
+        .vote-bar-container {
+            position: relative;
+            height: 400px;
+            display: flex;
+            align-items: flex-end;
+            justify-content: space-around;
+            background: linear-gradient(to bottom, rgba(10,10,10,0.95), rgba(20,20,20,0.95));
+            border: 1px solid #333;
+            border-radius: 4px;
+            padding: 20px;
+            box-shadow: inset 0 0 100px rgba(0,0,0,1);
+        }
+        .vote-column-wrapper {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: flex-end;
+            height: 100%;
+            width: 140px;
+            cursor: pointer;
+            transition: transform 0.1s;
+        }
+        .vote-column {
+            width: 100%;
+            transition: height 0.8s cubic-bezier(0.25, 1, 0.5, 1);
+            position: relative;
+            border-radius: 2px 2px 0 0;
+            min-height: 5px;
+        }
+        .vote-count {
+            position: absolute;
+            top: -45px;
+            width: 100%;
+            text-align: center;
+            font-weight: bold;
+            font-size: 2rem;
+            font-family: 'Cinzel', serif;
+            text-shadow: 0 4px 10px rgba(0,0,0,1);
+        }
+
+        /* --- Analysis Cards Interaction (Simplified) --- */
+        .analysis-card {
+            cursor: pointer;
+            transition: all 0.4s ease;
+            position: relative;
+            z-index: 10;
+        }
+        
+        .active-card {
+            transform: scale(1.05);
+            z-index: 50 !important;
+            border-color: var(--sher-gold) !important;
+            box-shadow: 0 0 30px rgba(212, 160, 23, 0.3) !important;
+            background-color: #1a1a1a !important;
+        }
+
+        @media (min-width: 768px) {
+            .active-card {
+                transform: scale(1.15);
+            }
+        }
+    </style>
+</head>
+<body class="min-h-screen selection:bg-amber-900 selection:text-white pb-24 pt-8">
+
+    <!-- GLOBAL EFFECTS -->
+    <div class="film-strip-top"></div>
+    <div class="film-overlay"></div>
+    <div class="film-scratches"></div>
+    <div class="vignette"></div>
+    <div class="film-strip-bottom"></div>
+    
+    <!-- TIGER PAW PRINTS -->
+    <svg style="display: none;">
+        <symbol id="icon-paw" viewBox="0 0 512 512">
+            <path fill="currentColor" d="M176.5,190.5c26.9,0,51-12.7,66-32.3c-7.9-22-12.2-45.7-12.2-70.2c0-51.5,19.1-98.5,50.7-134.3 C238.1,7.2,185.3,31.2,149,76.5c-35.3,44.1-43.2,100.8-21.3,151.7C142.1,215,158.7,190.5,176.5,190.5z M335.5,190.5 c17.8,0,34.4,24.5,48.8,37.7c21.9-50.9,14-107.6-21.3-151.7c-36.3-45.3-89.1-69.3-132-122.8c31.6,35.8,50.7,82.8,50.7,134.3 c0,24.5-4.3,48.2-12.2,70.2C284.5,177.8,308.6,190.5,335.5,190.5z M256,238.5c-75.1,0-136,60.9-136,136c0,75.1,60.9,136,136,136 s136-60.9,136-136C392,299.4,331.1,238.5,256,238.5z M66.5,233.5c26.9,0,51,12.7,66,32.3c5-13.8,11.3-27.1,18.7-39.6 c-26.6-18.2-58.8-28.8-93.5-28.8c-24.5,0-48.2,5.3-70.2,15.1c-13.6,56.7,3,115.8,42.4,155.2C44.4,324.7,53.4,281.2,66.5,233.5z M445.5,233.5c13.1,47.7,22.1,91.2,36.5,134.3c39.4-39.4,56-98.5,42.4-155.2c-22-9.8-45.7-15.1-70.2-15.1 c-34.7,0-66.9,10.6-93.5,28.8c7.4,12.5,13.7,25.8,18.7,39.6C404.5,246.2,428.6,233.5,445.5,233.5z"/>
+        </symbol>
+    </svg>
+
+    <svg class="paw-print paw-print-1"><use href="#icon-paw"></use></svg>
+    <svg class="paw-print paw-print-2"><use href="#icon-paw"></use></svg>
+    <svg class="paw-print paw-print-3"><use href="#icon-paw"></use></svg>
+    <svg class="paw-print paw-print-4"><use href="#icon-paw"></use></svg>
+
+    <!-- INTRO SCENE -->
+    <div id="intro-scene">
+        <div class="intro-content-container">
+            <div class="intro-text-wrapper">
+                <h2 class="text-amber-200/80 text-sm tracking-[0.5em] mb-4 uppercase cinematic-font drop-shadow-md">Қазақстан киностудиясы ұсынады</h2>
+                <h1 class="text-4xl md:text-7xl text-amber-500 font-bold mb-6 cinematic-font tracking-widest uppercase drop-shadow-[0_0_25px_rgba(212,160,23,0.8)]">
+                    Шақан-Шері
+                </h1>
+                <p class="text-white italic font-serif text-lg md:text-xl mb-8 leading-relaxed drop-shadow-md">
+                    "Адам мен табиғаттың бітіспес күресі. Тарих қойнауына саяхат."
+                </p>
+                <button onclick="enterWorld()" class="play-btn group">
+                    <span class="relative z-10 group-hover:text-black transition">Фильмді бастау</span>
+                </button>
+            </div>
+            <!-- Side Image Layout -->
+            <div class="intro-image-wrapper">
+                <img src="https://i.ytimg.com/vi/84PppQWGqyk/hqdefault.jpg" alt="Мұхтар Мағауин" class="author-image">
+            </div>
+        </div>
+        
+        <div class="absolute bottom-16 left-10 text-white/50 text-[10px] font-mono tracking-widest bg-black/50 px-2 py-1 hidden md:block">
+            FILM ROLL: MM-1984-SHAKAN // REEL 1
+        </div>
+    </div>
+
+    <!-- RUNNING TICKER (Visible Always) -->
+    <div class="ticker-wrap">
+        <div class="ticker">
+            <span class="ticker-item">◆ "Мені жолбарыс жүректі Шақан деп атайды бүкіл Жетісу..."</span>
+            <span class="ticker-item">◆ "Қырғауылы қызыл екен, құйрық жүні ұзын екен..."</span>
+            <span class="ticker-item">◆ "Адам шошырлық. Қарсы алдынан қарағанда адам шошырлық..."</span>
+            <span class="ticker-item">◆ "Жан адамға кеудесін бастырмаған Шақан!"</span>
+            <span class="ticker-item">◆ "Ер туған, ерлікпен күн кешкен жолбарыс жүрек батыр!"</span>
+            <span class="ticker-item">◆ "Жыртқыш атаулыға жасындай тиген Шері!"</span>
+            <span class="ticker-item">◆ "Табиғат пен адамның бітіспес күресі..."</span>
+             <span class="ticker-item">◆ "Мені жолбарыс жүректі Шақан деп атайды бүкіл Жетісу..."</span>
+            <span class="ticker-item">◆ "Қырғауылы қызыл екен, құйрық жүні ұзын екен..."</span>
+            <span class="ticker-item">◆ "Адам шошырлық. Қарсы алдынан қарағанда адам шошырлық..."</span>
+            <span class="ticker-item">◆ "Жан адамға кеудесін бастырмаған Шақан!"</span>
+            <span class="ticker-item">◆ "Ер туған, ерлікпен күн кешкен жолбарыс жүрек батыр!"</span>
+        </div>
+    </div>
+
+    <!-- Background Ambience -->
+    <div class="fixed inset-0 z-[-1] bg-[url('https://images.unsplash.com/photo-1547036352-7e447990422c?q=80&w=2544&auto=format&fit=crop')] bg-cover bg-center opacity-10 grayscale blend-overlay"></div>
+
+    <!-- AUDIO ENGINE -->
+    <script>
+        const audioCtx = new (window.AudioContext || window.webkitAudioContext)();
+        
+        function playSound(type) {
+            if (audioCtx.state === 'suspended') audioCtx.resume();
+            
+            const osc = audioCtx.createOscillator();
+            const gainNode = audioCtx.createGain();
+            const now = audioCtx.currentTime;
+            
+            osc.connect(gainNode);
+            gainNode.connect(audioCtx.destination);
+
+            if (type === 'projector_start') {
+                osc.type = 'sawtooth';
+                osc.frequency.setValueAtTime(20, now);
+                osc.frequency.exponentialRampToValueAtTime(100, now + 1.5);
+                gainNode.gain.setValueAtTime(0, now);
+                gainNode.gain.linearRampToValueAtTime(0.5, now + 0.5); 
+                gainNode.gain.linearRampToValueAtTime(0.1, now + 2);
+                osc.start(now);
+                osc.stop(now + 2.5);
+            } else if (type === 'hover') {
+                osc.type = 'square';
+                osc.frequency.setValueAtTime(400, now);
+                gainNode.gain.setValueAtTime(0.05, now);
+                gainNode.gain.exponentialRampToValueAtTime(0.001, now + 0.05);
+                osc.start(now);
+                osc.stop(now + 0.05);
+            } else if (type === 'click') {
+                osc.type = 'triangle';
+                osc.frequency.setValueAtTime(150, now);
+                osc.frequency.exponentialRampToValueAtTime(50, now + 0.1);
+                gainNode.gain.setValueAtTime(0.3, now); 
+                gainNode.gain.linearRampToValueAtTime(0, now + 0.15);
+                osc.start(now);
+                osc.stop(now + 0.15);
+            } else if (type === 'dramatic') {
+                osc.type = 'sine';
+                osc.frequency.setValueAtTime(60, now);
+                osc.frequency.exponentialRampToValueAtTime(30, now + 1);
+                gainNode.gain.setValueAtTime(0.4, now); 
+                gainNode.gain.exponentialRampToValueAtTime(0.001, now + 1.5);
+                osc.start(now);
+                osc.stop(now + 1.5);
+            } else if (type === 'success') {
+                const notes = [440, 554, 659, 880]; 
+                notes.forEach((freq, i) => {
+                    const sOsc = audioCtx.createOscillator();
+                    const sGain = audioCtx.createGain();
+                    sOsc.type = 'triangle';
+                    sOsc.frequency.value = freq;
+                    sOsc.connect(sGain);
+                    sGain.connect(audioCtx.destination);
+                    const startTime = now + (i * 0.1);
+                    sGain.gain.setValueAtTime(0, startTime);
+                    sGain.gain.linearRampToValueAtTime(0.3, startTime + 0.05);
+                    sGain.gain.exponentialRampToValueAtTime(0.001, startTime + 1.0);
+                    sOsc.start(startTime);
+                    sOsc.stop(startTime + 1.0);
+                });
+            } else if (type === 'failure') {
+                const notes = [100, 110, 125]; 
+                notes.forEach((freq) => {
+                    const fOsc = audioCtx.createOscillator();
+                    const fGain = audioCtx.createGain();
+                    fOsc.type = 'sawtooth'; 
+                    fOsc.frequency.value = freq;
+                    fOsc.connect(fGain);
+                    fGain.connect(audioCtx.destination);
+                    fGain.gain.setValueAtTime(0.2, now);
+                    fGain.gain.exponentialRampToValueAtTime(0.001, now + 1.5);
+                    fOsc.start(now);
+                    fOsc.stop(now + 1.5);
+                });
+            } else if (type === 'vote') {
+                osc.type = 'sine';
+                osc.frequency.setValueAtTime(600, now);
+                osc.frequency.exponentialRampToValueAtTime(300, now + 0.2);
+                gainNode.gain.setValueAtTime(0.2, now); 
+                gainNode.gain.exponentialRampToValueAtTime(0.001, now + 0.3);
+                osc.start(now);
+                osc.stop(now + 0.3);
+            }
+        }
+
+        function enterWorld() {
+            if (audioCtx.state === 'suspended') audioCtx.resume();
+            
+            playSound('projector_start');
+            
+            const intro = document.getElementById('intro-scene');
+            const mainApp = document.getElementById('app-content');
+            
+            intro.style.opacity = '0';
+            setTimeout(() => {
+                intro.style.display = 'none';
+                mainApp.classList.add('visible');
+                
+                setTimeout(() => {
+                    const quizTab = document.getElementById('quiz');
+                    quizTab.style.display = 'block';
+                    setTimeout(() => quizTab.classList.add('active'), 50);
+                }, 500);
+
+            }, 2000);
+        }
+
+        // --- DATA: QUIZ QUESTIONS ---
+        const questions = [
+            {
+                id: 1,
+                type: 'single',
+                text: "Мәтін бойынша Шақанның сыртқы келбетіндегі ең қорқынышты ерекшелік қай жерінде орналасқан?",
+                options: ["Оң жақ бетінде", "Сол жақ бетінде (самайдан иекке түскен тыртық)", "Маңдайында", "Мойнында"],
+                correct: 1
+            },
+            {
+                id: 2,
+                type: 'single',
+                text: "Шақанның киімі қандай аңның терісінен жасалған?",
+                options: ["Қасқыр", "Аю", "Жолбарыс", "Сілеусін"],
+                correct: 2
+            },
+            {
+                id: 3,
+                type: 'multiple',
+                text: "Тілмаш Шақанды қандай қылмыстармен айыптады? (Бірнеше дұрыс жауап)",
+                options: ["Кенесарыға қосылған", "Ұрлық жасаған", "Садыққа шпион болған", "Төреге қастандық ойлаған", "Мал бақпаған"],
+                correct: [0, 2, 3]
+            },
+            {
+                id: 4,
+                type: 'truefalse',
+                text: "Мәтіндегі Төренің киімі мен түрі Шақанға 'қанден күшікті' елестетті.",
+                options: ["Ақиқат", "Жалған"],
+                correct: 1
+            },
+            {
+                id: 5,
+                type: 'single',
+                text: "Шақан мен оның отбасына жолбарыс шапқан кезде Шақан немен айналысып жатыр еді?",
+                options: ["Мылтық тазалап отырған", "Ұйықтап жатқан", "Оттық шағып, от жақпақ болған", "Тамақ ішіп отырған"],
+                correct: 2
+            },
+            {
+                id: 6,
+                type: 'matching',
+                text: "Кейіпкерлерді сипаттамасымен сәйкестендіріңіз:",
+                pairs: [
+                    { key: "Шақан", value: "Жолбарыс жүрек" },
+                    { key: "Төре", value: "Сары шабдар, алтынды желек" },
+                    { key: "Тілмаш", value: "Орысша киінген, тақиялы" },
+                    { key: "Сәмен", value: "Бес жасар кішкентай ұл" }
+                ]
+            },
+            {
+                id: 7,
+                type: 'single',
+                text: "Шақан жолбарыс күшіктеріне (шөнжіктеріне) қандай 'жаза' қолданды?",
+                options: ["Барлығын өлтірді", "Құйрықтарын кесіп жіберді", "Асырап алды", "Тістерін сындырды"],
+                correct: 1
+            },
+            {
+                id: 8,
+                type: 'truefalse',
+                text: "Шақан 'Қызыл шөнжікті' (кейін өскенде) атқан кезде оғы мүлт кетті.",
+                options: ["Ақиқат", "Жалған"],
+                correct: 0 
+            },
+            {
+                id: 9,
+                type: 'single',
+                text: "Төренің алдында Шақан неге кенеттен қарқылдап күліп жіберді?",
+                options: ["Төренің қорқақтығынан", "Есі ауысып кеткендіктен", "Төренің арылы жолбарысты еске түсіргендіктен", "Тілмаштың сөзі күлкілі болғандықтан"],
+                correct: 2
+            },
+            {
+                id: 10,
+                type: 'single',
+                text: "Жолбарыс не себепті қайта айналып келіп, Сәменді алып кетті?",
+                options: ["Ашыққандықтан", "Баланың даусы шақырғандай болды немесе жемін тастамау әдеті", "Шақаннан қорықпағандықтан", "Кек алғысы келгендіктен"],
+                correct: 1
+            },
+            {
+                id: 11,
+                type: 'multiple',
+                text: "Шақанның басындағы 'далбайдың' (бас киім) ерекшелігі қандай? (Бірнеше)",
+                options: ["Жолбарыс терісінен тігілген", "Құлағында тырнақтары бар", "Тек қызыл түсті", "Алтынмен апталған"],
+                correct: [0, 1]
+            },
+            {
+                id: 12,
+                type: 'single',
+                text: "Шақанның Төремен кездесуі қай жерде болды?",
+                options: ["Жаңа қалада (Верный)", "Көкбелесте", "Іле жағасында", "Киіз үйде"],
+                correct: 0
+            },
+            {
+                id: 13,
+                type: 'truefalse',
+                text: "Тілмаш Шақанды 'бунтовщик' деп атады.",
+                options: ["Ақиқат", "Жалған"],
+                correct: 0
+            },
+            {
+                id: 14,
+                type: 'single',
+                text: "Мәтін соңындағы 'Қосаяқ' деген кім немесе не?",
+                options: ["Екі аяқты адам", "Шақанның өзі (аңға ұқсап кеткен)", "Дала тышқаны", "Жаңа қару түрі"],
+                correct: 1
+            },
+            {
+                id: 15,
+                type: 'single',
+                text: "Шерінің шөнжіктерінің тағдыры не болды?",
+                options: ["Анасы өлген соң аштықтан қырылды (біреуінен басқасы)", "Шақан асырап бақты", "Басқа жолбарыс алып кетті", "Зоопаркке жіберілді"],
+                correct: 0
+            }
+        ];
+
+        // --- UI LOGIC ---
+
+        function switchTab(tabId) {
+            playSound('dramatic');
+            
+            // Hide all contents
+            document.querySelectorAll('.tab-content').forEach(el => {
+                el.classList.remove('active');
+                setTimeout(() => {
+                   if(!el.classList.contains('active')) el.style.display = 'none';
+                }, 800); 
+            });
+
+            // Show active content
+            const activeEl = document.getElementById(tabId);
+            activeEl.style.display = 'block';
+            setTimeout(() => activeEl.classList.add('active'), 50);
+
+            // Update Buttons
+            document.querySelectorAll('nav button').forEach(btn => btn.classList.remove('active-tab'));
+            document.getElementById('tab-btn-' + tabId).classList.add('active-tab');
+        }
+
+        // --- QUIZ LOGIC ---
+
+        function renderQuiz() {
+            const container = document.getElementById('quiz-container');
+            container.innerHTML = '';
+
+            questions.forEach((q, index) => {
+                const card = document.createElement('div');
+                card.className = 'question-card';
+                card.id = `q-card-${index}`;
+                
+                let inputHtml = '';
+
+                if (q.type === 'single' || q.type === 'truefalse') {
+                    q.options.forEach((opt, i) => {
+                        inputHtml += `
+                            <label class="option-label text-gray-300">
+                                <input type="radio" name="q${q.id}" value="${i}" class="mr-3 accent-amber-500 w-4 h-4">
+                                <span>${opt}</span>
+                            </label>
+                        `;
+                    });
+                } else if (q.type === 'multiple') {
+                    q.options.forEach((opt, i) => {
+                        inputHtml += `
+                            <label class="option-label text-gray-300">
+                                <input type="checkbox" name="q${q.id}" value="${i}" class="mr-3 accent-amber-500 w-4 h-4">
+                                <span>${opt}</span>
+                            </label>
+                        `;
+                    });
+                } else if (q.type === 'matching') {
+                    inputHtml += `<div class="grid grid-cols-1 md:grid-cols-2 gap-4 text-sm mt-4">`;
+                    q.pairs.forEach((pair, i) => {
+                        inputHtml += `
+                            <div class="flex flex-col gap-2">
+                                <div class="p-3 bg-[#1a1a1a] rounded-sm border border-gray-700 text-amber-500 font-bold text-center uppercase tracking-wider text-xs">${pair.key}</div>
+                                <select name="q${q.id}_${i}" class="p-3 bg-[#0a0a0a] rounded-sm text-gray-300 border border-gray-700 focus:border-amber-600 outline-none text-xs">
+                                    <option value="">ТАҢДАҢЫЗ...</option>
+                                    ${q.pairs.map(p => `<option value="${p.value}">${p.value}</option>`).join('')}
+                                </select>
+                            </div>
+                        `;
+                    });
+                    inputHtml += `</div>`;
+                }
+
+                card.innerHTML = `
+                    <h3 class="text-lg font-bold text-amber-500 mb-4 cinematic-font">${index + 1}. ${q.text}</h3>
+                    <div class="flex flex-col gap-1">
+                        ${inputHtml}
+                    </div>
+                `;
+                container.appendChild(card);
+            });
+        }
+
+        function checkQuiz() {
+            let score = 0;
+            
+            questions.forEach((q, index) => {
+                let isCorrect = false;
+                const card = document.getElementById(`q-card-${index}`);
+                
+                // Reset styles
+                card.classList.remove('card-correct', 'card-wrong');
+
+                if (q.type === 'single' || q.type === 'truefalse') {
+                    const selected = document.querySelector(`input[name="q${q.id}"]:checked`);
+                    if (selected && parseInt(selected.value) === q.correct) isCorrect = true;
+                } else if (q.type === 'multiple') {
+                    const checked = Array.from(document.querySelectorAll(`input[name="q${q.id}"]:checked`)).map(cb => parseInt(cb.value));
+                    if (checked.length === q.correct.length && checked.every(val => q.correct.includes(val))) {
+                        isCorrect = true;
+                    }
+                } else if (q.type === 'matching') {
+                    let matchCount = 0;
+                    q.pairs.forEach((pair, i) => {
+                        const select = document.querySelector(`select[name="q${q.id}_${i}"]`);
+                        if (select && select.value === pair.value) matchCount++;
+                    });
+                    if (matchCount === q.pairs.length) isCorrect = true;
+                }
+
+                // Apply Visual Feedback
+                if (isCorrect) {
+                    score++;
+                    card.classList.add('card-correct');
+                } else {
+                    card.classList.add('card-wrong');
+                }
+            });
+
+            const percentage = (score / questions.length) * 100;
+            let msg = "";
+            let resultSound = "";
+
+            if (percentage === 100) {
+                msg = "Тамаша! Сіз Шерінің ізін жатқа білесіз!";
+                resultSound = "success";
+            } else if (percentage > 70) {
+                msg = "Жақсы нәтиже. Бірақ кейбір тұстарды қайта оқу керек.";
+                resultSound = "success";
+            } else {
+                msg = "Мәтінді мұқият оқып шығу ұсынылады.";
+                resultSound = "failure";
+            }
+
+            document.getElementById('scoreText').innerText = `${score} / ${questions.length}`;
+            document.getElementById('feedbackText').innerText = msg;
+            
+            document.getElementById('resultModal').classList.remove('hidden');
+            
+            // Play determined sound
+            playSound(resultSound);
+        }
+
+        function closeModal() {
+            document.getElementById('resultModal').classList.add('hidden');
+            playSound('click');
+        }
+
+        // --- VOTING LOGIC ---
+        let votes = { justify: 0, condemn: 0 };
+
+        function vote(type) {
+            playSound('vote');
+            
+            if (type === 'justify') votes.justify += 1;
+            else votes.condemn += 1;
+
+            const multiplier = 20; 
+            const maxHeight = 280; 
+            
+            let hJ = votes.justify * multiplier;
+            let hC = votes.condemn * multiplier;
+            
+            const maxVal = Math.max(votes.justify, votes.condemn);
+            if (maxVal * multiplier > maxHeight) {
+                 const scale = maxHeight / maxVal;
+                 hJ = votes.justify * scale;
+                 hC = votes.condemn * scale;
+            }
+
+            hJ = Math.max(hJ, 10);
+            hC = Math.max(hC, 10);
+
+            document.getElementById('bar-justify').style.height = `${hJ}px`;
+            document.getElementById('bar-condemn').style.height = `${hC}px`;
+            
+            document.getElementById('count-justify').innerText = votes.justify;
+            document.getElementById('count-condemn').innerText = votes.condemn;
+        }
+
+        // --- ENHANCED CARD INTERACTION LOGIC (Simplified) ---
+        function toggleCard(card) {
+            const isAlreadyActive = card.classList.contains('active-card');
+
+            // Reset all
+            document.querySelectorAll('.analysis-card').forEach(c => {
+                c.classList.remove('active-card');
+            });
+
+            // Activate clicked
+            if (!isAlreadyActive) {
+                card.classList.add('active-card');
+                playSound('dramatic');
+            } else {
+                playSound('click'); // Closing
+            }
+        }
+
+        // Initialize
+        window.onload = function() {
+            renderQuiz();
+            // App content is hidden initially until Intro is done
+        };
+    </script>
+
+    <!-- MAIN APP WRAPPER (Hidden Initially) -->
+    <div id="app-content">
+        
+        <!-- Header Area -->
+        <header class="relative z-10 pt-8 pb-6 text-center border-b border-gray-800">
+            <h1 class="main-title text-4xl md:text-7xl text-amber-600 font-bold tracking-widest uppercase drop-shadow-[0_4px_10px_rgba(0,0,0,0.9)] mb-4">
+                ШАҚАН-ШЕРІ
+            </h1>
+            <p class="text-gray-400 italic text-lg md:text-xl cinematic-font border-t border-b border-gray-800 inline-block px-12 py-3 bg-black/30">
+                Мұхтар Мағауин. "Шақан-Шері" туындысы
+            </p>
+        </header>
+
+        <!-- Navigation Tabs -->
+        <nav class="relative z-10 flex flex-wrap justify-center gap-6 my-10 px-4">
+            <button onclick="switchTab('quiz')" class="sher-btn px-8 py-3 rounded-sm uppercase font-bold text-xs tracking-[0.2em] active-tab" id="tab-btn-quiz">
+                <span class="text-amber-700 mr-2">I.</span> Тест сынағы
+            </button>
+            <button onclick="switchTab('analysis')" class="sher-btn px-8 py-3 rounded-sm uppercase font-bold text-xs tracking-[0.2em]" id="tab-btn-analysis">
+                <span class="text-amber-700 mr-2">II.</span> Журналистік сауал
+            </button>
+            <button onclick="switchTab('vote')" class="sher-btn px-8 py-3 rounded-sm uppercase font-bold text-xs tracking-[0.2em]" id="tab-btn-vote">
+                <span class="text-amber-700 mr-2">III.</span> Дауыс беру
+            </button>
+        </nav>
+
+        <!-- Main Content Container -->
+        <main class="relative z-10 container mx-auto px-4 md:px-20 max-w-5xl mb-24">
+
+            <!-- TAB 1: QUIZ -->
+            <div id="quiz" class="tab-content">
+                <div class="text-center mb-12">
+                    <h2 class="text-3xl text-amber-100 cinematic-font mb-4 tracking-wider">Мәтіндік талдау сынағы</h2>
+                    <div class="h-0.5 w-32 bg-amber-800 mx-auto shadow-[0_0_10px_#d4a017]"></div>
+                    <p class="text-gray-500 text-xs mt-4 uppercase tracking-[0.3em]">Барлығы 15 сұрақ</p>
+                </div>
+
+                <form id="quizForm" onsubmit="event.preventDefault(); checkQuiz();">
+                    <div id="quiz-container">
+                        <!-- Questions generated by JS -->
+                    </div>
+                    <div class="text-center mt-16">
+                        <button type="submit" class="bg-gradient-to-r from-amber-900 to-amber-800 hover:from-amber-800 hover:to-amber-700 text-white border border-amber-600/50 font-bold py-5 px-16 rounded-sm shadow-[0_0_20px_rgba(212,160,23,0.15)] transform transition hover:scale-105 cinematic-font uppercase tracking-widest text-sm" onmouseenter="playSound('hover')" onclick="playSound('click')">
+                            Нәтижені тексеру
+                        </button>
+                    </div>
+                </form>
+
+                <!-- Result Modal -->
+                <div id="resultModal" class="hidden fixed inset-0 bg-black bg-opacity-95 z-[80] flex items-center justify-center p-4">
+                    <div class="bg-[#111] border border-amber-700 p-10 max-w-xl w-full text-center shadow-[0_0_100px_rgba(212,160,23,0.2)] relative">
+                        <h3 class="text-4xl text-amber-500 cinematic-font mb-6 uppercase tracking-wider">Сынақ аяқталды</h3>
+                        <p class="text-3xl mb-8 text-white font-mono" id="scoreText">0/15</p>
+                        <div id="feedbackText" class="text-gray-400 text-base mb-10 italic font-serif leading-relaxed"></div>
+                        <button onclick="closeModal()" class="sher-btn px-10 py-3 rounded-sm border-amber-900 text-gray-300 hover:text-white">ЖАБУ</button>
+                    </div>
+                </div>
+            </div>
+
+            <!-- TAB 2: ANALYSIS -->
+            <div id="analysis" class="tab-content">
+                <div class="text-center mb-12">
+                    <h2 class="text-3xl text-amber-500 cinematic-font border-b border-gray-800 inline-block pb-4 tracking-wider">Ашық алаң: Журналистік зерттеу</h2>
+                    <p class="mt-4 text-gray-600 uppercase text-[10px] tracking-[0.4em]">Ақиқат пен жалғанның аражігі</p>
+                </div>
+
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-10">
+                    <div class="analysis-card bg-[#0f0f0f] p-8 border-t-2 border-amber-800/50 hover:bg-[#151515] transition duration-700 group relative overflow-hidden shadow-2xl" onclick="toggleCard(this)">
+                        <div class="absolute -right-4 -top-4 text-9xl font-serif text-amber-900 opacity-10 group-hover:opacity-20 transition">1</div>
+                        <h3 class="text-xl font-bold text-gray-300 cinematic-font mb-6 group-hover:text-amber-500 transition border-b border-gray-800 pb-2">Отаршылдық және айыптау</h3>
+                        <div class="pl-4 border-l border-amber-900/50 mb-4">
+                            <p class="text-xs text-amber-700 italic font-serif">"Сен Садыққа шпион болған! Сен Его Высокоблагородиеге покушение ойлаған!"</p>
+                        </div>
+                        <p class="text-gray-400 leading-7 text-sm font-light">
+                            Жолбарыс терісін жамылған аңшының жеке трагедиясын ескермей, оны саяси қылмыскер ретінде қаралау — отаршылдық жүйенің қорқынышы ма, әлде жергілікті халықты тұқыртудың әдісі ме?
+                        </p>
+                    </div>
+
+                    <div class="analysis-card bg-[#0f0f0f] p-8 border-t-2 border-red-900/50 hover:bg-[#151515] transition duration-700 group relative overflow-hidden shadow-2xl" onclick="toggleCard(this)">
+                        <div class="absolute -right-4 -top-4 text-9xl font-serif text-red-900 opacity-10 group-hover:opacity-20 transition">2</div>
+                        <h3 class="text-xl font-bold text-gray-300 cinematic-font mb-6 group-hover:text-red-500 transition border-b border-gray-800 pb-2">Адам мен табиғат: Қанды кек</h3>
+                        <div class="pl-4 border-l border-red-900/50 mb-4">
+                            <p class="text-xs text-red-800 italic font-serif">"Бет-аузын қан жапқан құртақандай бала... Ажарды желкесінен алып..."</p>
+                        </div>
+                        <p class="text-gray-400 leading-7 text-sm font-light">
+                            Отбасының кегін алу үшін жыртқышпен алысқан Шақанның өзі ақыр соңында "адам кейпіндегі шеріге" айналып кеткен жоқ па? Бұл трансформация оның адами болмысын жойып жібермеді ме?
+                        </p>
+                    </div>
+
+                    <div class="analysis-card bg-[#0f0f0f] p-8 border-t-2 border-blue-900/50 hover:bg-[#151515] transition duration-700 group relative overflow-hidden shadow-2xl" onclick="toggleCard(this)">
+                        <div class="absolute -right-4 -top-4 text-9xl font-serif text-blue-900 opacity-10 group-hover:opacity-20 transition">3</div>
+                        <h3 class="text-xl font-bold text-gray-300 cinematic-font mb-6 group-hover:text-blue-500 transition border-b border-gray-800 pb-2">Мейірім мен қатыгездік</h3>
+                        <div class="pl-4 border-l border-blue-900/50 mb-4">
+                            <p class="text-xs text-blue-800 italic font-serif">"Екеуінің де құйрығын қақ ортадан кертіп қысқартқан..."</p>
+                        </div>
+                        <p class="text-gray-400 leading-7 text-sm font-light">
+                            Шақанның бөлтіріктерді өлтірмей, бірақ мүгедек етіп (құйрығын кесіп) жіберуін гуманизм деп қабылдауға бола ма, әлде бұл табиғат заңына қарсы жасалған одан да ауыр қиянат па?
+                        </p>
+                    </div>
+
+                    <div class="analysis-card bg-[#0f0f0f] p-8 border-t-2 border-green-900/50 hover:bg-[#151515] transition duration-700 group relative overflow-hidden shadow-2xl" onclick="toggleCard(this)">
+                        <div class="absolute -right-4 -top-4 text-9xl font-serif text-green-900 opacity-10 group-hover:opacity-20 transition">4</div>
+                        <h3 class="text-xl font-bold text-gray-300 cinematic-font mb-6 group-hover:text-green-500 transition border-b border-gray-800 pb-2">Батыр ма, әлде құбыжық па?</h3>
+                        <div class="pl-4 border-l border-green-900/50 mb-4">
+                            <p class="text-xs text-green-800 italic font-serif">"Адам шошырлық. Қарсы алдынан қарағанда адам шошырлық."</p>
+                        </div>
+                        <p class="text-gray-400 leading-7 text-sm font-light">
+                            Қоғамның Шақанды тек сыртқы "құбыжық" бейнесі арқылы қабылдап, оның ішкі жан дүниесіндегі әкелік махаббат пен қайғыны көрмеуі — біздің қоғамдағы "жат" деп танылған адамдарға деген өшпенділіктің көрінісі емес пе?
+                        </p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- TAB 3: VOTING -->
+            <div id="vote" class="tab-content">
+                <div class="text-center mb-16">
+                    <h2 class="text-4xl text-amber-500 cinematic-font uppercase tracking-[0.2em] mb-4">Менің көзқарасым</h2>
+                    <p class="text-gray-500 italic font-serif">Тарих таразысы сіздің қолыңызда</p>
+                </div>
+
+                <div class="max-w-5xl mx-auto">
+                    <div class="vote-bar-container">
+                        <div class="vote-column-wrapper group" onclick="vote('justify')">
+                            <div class="text-center mb-6 opacity-60 group-hover:opacity-100 transition duration-500">
+                                <h3 class="text-3xl font-bold text-green-700 cinematic-font group-hover:text-green-500 transition shadow-black drop-shadow-lg">АҚТАУ</h3>
+                                <p class="text-[10px] text-gray-500 uppercase tracking-[0.3em] mt-2">Тағдыр құрбаны</p>
+                            </div>
+                            <div id="bar-justify" class="vote-column bg-gradient-to-t from-green-950 via-green-900 to-green-600 shadow-[0_0_30px_rgba(20,83,45,0.4)] border-t border-green-500/50" style="height: 10px;">
+                                <div class="vote-count text-green-500" id="count-justify">0</div>
+                            </div>
+                        </div>
+
+                        <div class="h-full w-px bg-gradient-to-b from-transparent via-gray-700 to-transparent opacity-30"></div>
+
+                        <div class="vote-column-wrapper group" onclick="vote('condemn')">
+                            <div class="text-center mb-6 opacity-60 group-hover:opacity-100 transition duration-500">
+                                <h3 class="text-3xl font-bold text-red-700 cinematic-font group-hover:text-red-500 transition shadow-black drop-shadow-lg">ДАТТАУ</h3>
+                                <p class="text-[10px] text-gray-500 uppercase tracking-[0.3em] mt-2">Табиғат жауы</p>
+                            </div>
+                            <div id="bar-condemn" class="vote-column bg-gradient-to-t from-red-950 via-red-900 to-red-600 shadow-[0_0_30px_rgba(127,29,29,0.4)] border-t border-red-500/50" style="height: 10px;">
+                                <div class="vote-count text-red-500" id="count-condemn">0</div>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="text-center mt-8">
+                        <p class="text-amber-800/60 text-[10px] uppercase tracking-[0.4em] animate-pulse">Дауыс беру үшін бағанды басыңыз</p>
+                    </div>
+                </div>
+            </div>
+
+        </main>
+
+        <footer class="fixed bottom-8 left-0 w-full text-center z-50 pointer-events-none mix-blend-difference">
+            <p class="text-gray-500 font-mono text-xs tracking-[0.3em] uppercase opacity-60">
+                2026 жыл. Қазақ әдебиеті. 10-сынып.
+            </p>
+        </footer>
+    </div>
+</body>
+</html>
